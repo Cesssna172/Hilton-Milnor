@@ -93,110 +93,129 @@ flowchart TB
 
 [H](#section-H) · [T](#section-T) · [S](#section-S) · [L](#section-L) · [W](#section-W) · [C](#section-C)
 
-Цвет обозначает раздел. Стрелки показывают связи по плану формализации. Статус проверки в Lean по этой схеме не присваивается.
+Прочерк означает, что в подборке нет отдельного материала для этапа. Цвет обозначает раздел. Стрелки показывают связи по плану формализации. Статус проверки в Lean по этой схеме не присваивается.
 
 <a name="section-H"></a>
 
 ### I. КОМБИНАТОРИКА СЛОВ ХОЛЛА
 
-| Код | Этап | Входящие связи |
-|---|---|---|
-| <a name="step-H1"></a>H1 | Формальные скобочные слова | [H](#section-H) |
-| <a name="step-H2"></a>H2 | Длина и число генераторов | [H1](#step-H1) |
-| <a name="step-H3"></a>H3 | Операция ad и её итерации | [H2](#step-H2) |
-| <a name="step-H4"></a>H4 | Порядок на Hall words | [H3](#step-H3) |
-| <a name="step-H5"></a>H5 | Рекурсивные множества L₀, L₁, ... | [H4](#step-H4) |
-| <a name="step-H6"></a>H6 | Минимальные элементы xᵣ | [H5](#step-H5) |
-| <a name="step-H7"></a>H7 | Уникальное представление элементов слоёв | [H6](#step-H6) |
-| <a name="step-H8"></a>H8 | Счётность и исчерпывание всех Hall words | [H7](#step-H7) |
-| <a name="step-H9"></a>H9 | Длина xᵣ стремится к бесконечности | [H8](#step-H8) |
+| Код | Этап | Входящие связи | Материалы и ограничения |
+|---|---|---|---|
+| <a name="step-H1"></a>H1 | Формальные скобочные слова | [H](#section-H) | [Free.lean](sources/mathlib4/Mathlib/Algebra/Lie/Free.lean) — Свободная алгебра Ли. Нужны синтаксис слов и базис Холла. |
+| <a name="step-H2"></a>H2 | Длина и число генераторов | [H1](#step-H1) | [Free.lean](sources/mathlib4/Mathlib/Algebra/Lie/Free.lean) — Есть генераторы. Нужна градуировка слов по длине. |
+| <a name="step-H3"></a>H3 | Операция ad и её итерации | [H2](#step-H2) | [Free.lean](sources/mathlib4/Mathlib/Algebra/Lie/Free.lean) — Есть скобка Ли. Нужна рекурсия для итераций ad. |
+| <a name="step-H4"></a>H4 | Порядок на Hall words | [H3](#step-H3) | — |
+| <a name="step-H5"></a>H5 | Рекурсивные множества L₀, L₁, ... | [H4](#step-H4) | — |
+| <a name="step-H6"></a>H6 | Минимальные элементы xᵣ | [H5](#step-H5) | — |
+| <a name="step-H7"></a>H7 | Уникальное представление элементов слоёв | [H6](#step-H6) | — |
+| <a name="step-H8"></a>H8 | Счётность и исчерпывание всех Hall words | [H7](#step-H7) | — |
+| <a name="step-H9"></a>H9 | Длина xᵣ стремится к бесконечности | [H8](#step-H8) | — |
 
 <a name="section-T"></a>
 
 ### II. ЗАОСТРЁННАЯ ТОПОЛОГИЯ
 
-| Код | Этап | Входящие связи |
-|---|---|---|
-| <a name="step-T1"></a>T1 | Based spaces и базовые точки | [T](#section-T) |
-| <a name="step-T2"></a>T2 | Based continuous maps | [T1](#step-T1) |
-| <a name="step-T3"></a>T3 | Based homotopies | [T2](#step-T2) |
-| <a name="step-T4"></a>T4 | Based homotopy equivalences | [T3](#step-T3) |
-| <a name="step-T5"></a>T5 | Букет и его универсальное свойство | [T4](#step-T4) |
-| <a name="step-T6"></a>T6 | Smash product | [T5](#step-T5) |
-| <a name="step-T7"></a>T7 | Half-smash product | [T6](#step-T6) |
-| <a name="step-T8"></a>T8 | Reduced suspension | [T7](#step-T7) |
-| <a name="step-T9"></a>T9 | Loop space | [T8](#step-T8) |
-| <a name="step-T10"></a>T10 | Функториальность и естественность операций | [T9](#step-T9) |
-| <a name="step-T11"></a>T11 | Homotopy pushouts и homotopy fibers | [T10](#step-T10) |
-| <a name="step-T12"></a>T12 | Универсальность гомотопических pushouts | [T11](#step-T11) |
-| <a name="step-T13"></a>T13 | Расщепление split fiber sequences | [T12](#step-T12) |
+| Код | Этап | Входящие связи | Материалы и ограничения |
+|---|---|---|---|
+| <a name="step-T1"></a>T1 | Based spaces и базовые точки | [T](#section-T) | [HomotopyGroup.lean](sources/mathlib4/Mathlib/Topology/Homotopy/HomotopyGroup.lean) — Точка x задана параметром пространства. |
+| <a name="step-T2"></a>T2 | Based continuous maps | [T1](#step-T1) | — |
+| <a name="step-T3"></a>T3 | Based homotopies | [T2](#step-T2) | [Homotopy/Basic.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Basic.lean) — Гомотопии относительно подмножества. Специализировать на базовой точке. |
+| <a name="step-T4"></a>T4 | Based homotopy equivalences | [T3](#step-T3) | [Equiv.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Equiv.lean) — Нужно обеспечить сохранение базовой точки и при гомотопиях. |
+| <a name="step-T5"></a>T5 | Букет и его универсальное свойство | [T4](#step-T4) | — |
+| <a name="step-T6"></a>T6 | Smash product | [T5](#step-T5) | — |
+| <a name="step-T7"></a>T7 | Half-smash product | [T6](#step-T6) | — |
+| <a name="step-T8"></a>T8 | Reduced suspension | [T7](#step-T7) | [Suspension.lean](sources/ground_zero/GroundZero/HITs/Suspension.lean) — Надстройка в HoTT. Требуется редуцированная топологическая конструкция. |
+| <a name="step-T9"></a>T9 | Loop space | [T8](#step-T8) | [HomotopyGroup.lean](sources/mathlib4/Mathlib/Topology/Homotopy/HomotopyGroup.lean) — GenLoop и петли Path x x. Проверить топологию пространства петель. |
+| <a name="step-T10"></a>T10 | Функториальность и естественность операций | [T9](#step-T9) | [Homotopy/Basic.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Basic.lean) — Есть композиции и произведения гомотопий. Естественность остальных операций требует проверки. |
+| <a name="step-T11"></a>T11 | Homotopy pushouts и homotopy fibers | [T10](#step-T10) | [Pushout.lean](sources/ground_zero/GroundZero/HITs/Pushout.lean) — Pushout в HoTT. Требуются топологические конструкции и гомотопические слои. |
+| <a name="step-T12"></a>T12 | Универсальность гомотопических pushouts | [T11](#step-T11) | — |
+| <a name="step-T13"></a>T13 | Расщепление split fiber sequences | [T12](#step-T12) | — |
 
 <a name="section-S"></a>
 
 ### III. ФУНДАМЕНТАЛЬНЫЕ РАСЩЕПЛЕНИЯ
 
-| Код | Этап | Входящие связи |
-|---|---|---|
-| <a name="step-S1"></a>S1 | Леммы о cofiber и fiber | [S](#section-S) |
-| <a name="step-S2"></a>S2 | Расщепление Ω(X ∨ Y) | [S1](#step-S1) |
-| <a name="step-S3"></a>S3 | Эквивалентность Σ(X ⋉ Y) | [S](#section-S) |
-| <a name="step-S4"></a>S4 | Fundamental Hilton splitting | [S2](#step-S2), [S3](#step-S3) |
-| <a name="step-S5"></a>S5 | James construction | [S](#section-S) |
-| <a name="step-S6"></a>S6 | James filtration | [S5](#step-S5) |
-| <a name="step-S7"></a>S7 | Фактор Jₖ/Jₖ₋₁ ≃ X^∧k | [S6](#step-S6) |
-| <a name="step-S8"></a>S8 | James splitting | [S7](#step-S7) |
-| <a name="step-S9"></a>S9 | Binary Hilton splitting | [S4](#step-S4), [S8](#step-S8) |
+| Код | Этап | Входящие связи | Материалы и ограничения |
+|---|---|---|---|
+| <a name="step-S1"></a>S1 | Леммы о cofiber и fiber | [S](#section-S) | — |
+| <a name="step-S2"></a>S2 | Расщепление Ω(X ∨ Y) | [S1](#step-S1) | — |
+| <a name="step-S3"></a>S3 | Эквивалентность Σ(X ⋉ Y) | [S](#section-S) | — |
+| <a name="step-S4"></a>S4 | Fundamental Hilton splitting | [S2](#step-S2), [S3](#step-S3) | — |
+| <a name="step-S5"></a>S5 | James construction | [S](#section-S) | — |
+| <a name="step-S6"></a>S6 | James filtration | [S5](#step-S5) | — |
+| <a name="step-S7"></a>S7 | Фактор Jₖ/Jₖ₋₁ ≃ X^∧k | [S6](#step-S6) | — |
+| <a name="step-S8"></a>S8 | James splitting | [S7](#step-S7) | — |
+| <a name="step-S9"></a>S9 | Binary Hilton splitting | [S4](#step-S4), [S8](#step-S8) | — |
 
 <a name="section-L"></a>
 
 ### IV. ХОЛЛ-ФИЛЬТРАЦИЯ И ИТЕРАЦИЯ
 
-| Код | Этап | Входящие связи |
-|---|---|---|
-| <a name="step-L1"></a>L1 | Hall words как индексы пространств | [H9](#step-H9), [T6](#step-T6) |
-| <a name="step-L2"></a>L2 | Пространство w(X₁,...,Xₙ) | [L1](#step-L1) |
-| <a name="step-L3"></a>L3 | Rᵣ = ⋁ w(X₁,...,Xₙ), w ∈ Lᵣ | [L2](#step-L2), [H7](#step-H7) |
-| <a name="step-L4"></a>L4 | Разложение Rᵣ₋₁ по выбранному xᵣ | [L3](#step-L3) |
-| <a name="step-L5"></a>L5 | Идентификация Hall-рекурсии со smash | [L4](#step-L4) |
-| <a name="step-L6"></a>L6 | φᵣ : JXᵣ × JRᵣ ≃ JRᵣ₋₁ | [L5](#step-L5), [S9](#step-S9) |
-| <a name="step-L7"></a>L7 | Конечные последовательные расщепления | [L6](#step-L6) |
-| <a name="step-L8"></a>L8 | Совместимость диаграмм и отображений | [L7](#step-L7) |
+| Код | Этап | Входящие связи | Материалы и ограничения |
+|---|---|---|---|
+| <a name="step-L1"></a>L1 | Hall words как индексы пространств | [H9](#step-H9), [T6](#step-T6) | — |
+| <a name="step-L2"></a>L2 | Пространство w(X₁,...,Xₙ) | [L1](#step-L1) | — |
+| <a name="step-L3"></a>L3 | Rᵣ = ⋁ w(X₁,...,Xₙ), w ∈ Lᵣ | [L2](#step-L2), [H7](#step-H7) | — |
+| <a name="step-L4"></a>L4 | Разложение Rᵣ₋₁ по выбранному xᵣ | [L3](#step-L3) | — |
+| <a name="step-L5"></a>L5 | Идентификация Hall-рекурсии со smash | [L4](#step-L4) | — |
+| <a name="step-L6"></a>L6 | φᵣ : JXᵣ × JRᵣ ≃ JRᵣ₋₁ | [L5](#step-L5), [S9](#step-S9) | — |
+| <a name="step-L7"></a>L7 | Конечные последовательные расщепления | [L6](#step-L6) | — |
+| <a name="step-L8"></a>L8 | Совместимость диаграмм и отображений | [L7](#step-L7) | — |
 
 <a name="section-W"></a>
 
 ### V. СЛАБОЕ ПРОИЗВЕДЕНИЕ
 
-| Код | Этап | Входящие связи |
-|---|---|---|
-| <a name="step-W1"></a>W1 | Конечные произведения Pᵣ | [W](#section-W) |
-| <a name="step-W2"></a>W2 | Переход Pᵣ → Pᵣ₊₁ | [W1](#step-W1) |
-| <a name="step-W3"></a>W3 | Sequential colimit | [W2](#step-W2) |
-| <a name="step-W4"></a>W4 | Weak product | [W3](#step-W3) |
-| <a name="step-W5"></a>W5 | Отображения конечных стадий | [L8](#step-L8) |
-| <a name="step-W6"></a>W6 | Индуцированное отображение h | [W4](#step-W4), [W5](#step-W5) |
+| Код | Этап | Входящие связи | Материалы и ограничения |
+|---|---|---|---|
+| <a name="step-W1"></a>W1 | Конечные произведения Pᵣ | [W](#section-W) | [Equiv.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Equiv.lean) — prodCongr для двух множителей. Нужна система конечных произведений. |
+| <a name="step-W2"></a>W2 | Переход Pᵣ → Pᵣ₊₁ | [W1](#step-W1) | — |
+| <a name="step-W3"></a>W3 | Sequential colimit | [W2](#step-W2) | [Colimit.lean](sources/ground_zero/GroundZero/HITs/Colimit.lean) — Последовательный колимит в HoTT. Нужна топология слабого произведения. |
+| <a name="step-W4"></a>W4 | Weak product | [W3](#step-W3) | — |
+| <a name="step-W5"></a>W5 | Отображения конечных стадий | [L8](#step-L8) | — |
+| <a name="step-W6"></a>W6 | Индуцированное отображение h | [W4](#step-W4), [W5](#step-W5) | — |
 
 <a name="section-C"></a>
 
 ### VI. СВЯЗНОСТЬ И УАЙТХЕД
 
-| Код | Этап | Входящие связи |
-|---|---|---|
-| <a name="step-C1"></a>C1 | Определение n-связности объектов | [C](#section-C) |
-| <a name="step-C2"></a>C2 | Определение n-связности отображений | [C1](#step-C1) |
-| <a name="step-C3"></a>C3 | Связность smash products | [C2](#step-C2) |
-| <a name="step-C4"></a>C4 | Связность ΩΣX | [C3](#step-C3) |
-| <a name="step-C5"></a>C5 | Связность букетов и weak products | [C4](#step-C4) |
-| <a name="step-C6"></a>C6 | Неограниченный рост весов | [H9](#step-H9) |
-| <a name="step-C7"></a>C7 | Оценки связности конечных стадий | [C5](#step-C5), [C6](#step-C6) |
-| <a name="step-C8"></a>C8 | Связность стремится к бесконечности | [C7](#step-C7) |
-| <a name="step-C9"></a>C9 | Связность отображения на colimit | [C8](#step-C8), [W6](#step-W6) |
-| <a name="step-C10"></a>C10 | Слабая гомотопическая эквивалентность | [C9](#step-C9) |
-| <a name="step-C11"></a>C11 | Теорема Уайтхеда | [C10](#step-C10) |
-| <a name="step-C12"></a>C12 | Гомотопическая эквивалентность | [C11](#step-C11) |
+| Код | Этап | Входящие связи | Материалы и ограничения |
+|---|---|---|---|
+| <a name="step-C1"></a>C1 | Определение n-связности объектов | [C](#section-C) | [Connected/Basic.lean](sources/mathlib4/Mathlib/Topology/Connected/Basic.lean), [HomotopyGroup.lean](sources/mathlib4/Mathlib/Topology/Homotopy/HomotopyGroup.lean) — Обычная связность и гомотопические группы. Требуется определение n-связности. |
+| <a name="step-C2"></a>C2 | Определение n-связности отображений | [C1](#step-C1) | — |
+| <a name="step-C3"></a>C3 | Связность smash products | [C2](#step-C2) | — |
+| <a name="step-C4"></a>C4 | Связность ΩΣX | [C3](#step-C3) | — |
+| <a name="step-C5"></a>C5 | Связность букетов и weak products | [C4](#step-C4) | — |
+| <a name="step-C6"></a>C6 | Неограниченный рост весов | [H9](#step-H9) | — |
+| <a name="step-C7"></a>C7 | Оценки связности конечных стадий | [C5](#step-C5), [C6](#step-C6) | — |
+| <a name="step-C8"></a>C8 | Связность стремится к бесконечности | [C7](#step-C7) | — |
+| <a name="step-C9"></a>C9 | Связность отображения на colimit | [C8](#step-C8), [W6](#step-W6) | — |
+| <a name="step-C10"></a>C10 | Слабая гомотопическая эквивалентность | [C9](#step-C9) | — |
+| <a name="step-C11"></a>C11 | Теорема Уайтхеда | [C10](#step-C10) | [WhiteheadProject](https://github.com/Cesssna172/WhiteheadProject/blob/main/Whitehead/Theorem.lean) — ранее найденный кандидат для CW-комплексов. Проверить гипотезы. |
+| <a name="step-C12"></a>C12 | Гомотопическая эквивалентность | [C11](#step-C11) | [Equiv.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Equiv.lean) — HomotopyEquiv задаёт тип результата. Эквивалентность конкретного отображения предстоит доказать. |
 
 <a name="sources"></a>
 
 ## Исходники
 
-- [T3](#step-T3) · [Mathlib](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Topology/Homotopy/Basic.lean) — базовые определения гомотопий. Сохранение отмеченной точки требует отдельной проверки.
-- [C11](#step-C11) · [WhiteheadProject](https://github.com/Cesssna172/WhiteheadProject/blob/main/Whitehead/Theorem.lean) — теорема Уайтхеда для CW-комплексов. Применимость к объектам этой схемы ещё нужно проверить.
+В [sources](sources) сохранены восемь файлов Lean без изменений. Ссылки в таблицах ведут к локальным копиям, а ссылки на оригиналы закреплены за конкретными коммитами.
+
+- [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4/tree/611130ad06ebe04d7560638626983a5a8a1f5511) · leanprover/lean4:v4.37.0-rc2 · [Apache 2.0](sources/mathlib4/LICENSE)
+- [rzrn/ground_zero](https://github.com/rzrn/ground_zero/tree/2cbca29485c2e6f420c120365e00fe3b70db3acf) · leanprover/lean4:4.28.0 · [Apache 2.0](sources/ground_zero/LICENSE)
+
+| Файл | GitHub | Этапы |
+|---|---|---|
+| [Free.lean](sources/mathlib4/Mathlib/Algebra/Lie/Free.lean) | [оригинал](https://github.com/leanprover-community/mathlib4/blob/611130ad06ebe04d7560638626983a5a8a1f5511/Mathlib/Algebra/Lie/Free.lean) | H1, H2, H3 |
+| [HomotopyGroup.lean](sources/mathlib4/Mathlib/Topology/Homotopy/HomotopyGroup.lean) | [оригинал](https://github.com/leanprover-community/mathlib4/blob/611130ad06ebe04d7560638626983a5a8a1f5511/Mathlib/Topology/Homotopy/HomotopyGroup.lean) | T1, T9, C1 |
+| [Homotopy/Basic.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Basic.lean) | [оригинал](https://github.com/leanprover-community/mathlib4/blob/611130ad06ebe04d7560638626983a5a8a1f5511/Mathlib/Topology/Homotopy/Basic.lean) | T3, T10 |
+| [Equiv.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Equiv.lean) | [оригинал](https://github.com/leanprover-community/mathlib4/blob/611130ad06ebe04d7560638626983a5a8a1f5511/Mathlib/Topology/Homotopy/Equiv.lean) | T4, W1, C12 |
+| [Connected/Basic.lean](sources/mathlib4/Mathlib/Topology/Connected/Basic.lean) | [оригинал](https://github.com/leanprover-community/mathlib4/blob/611130ad06ebe04d7560638626983a5a8a1f5511/Mathlib/Topology/Connected/Basic.lean) | C1 |
+| [Suspension.lean](sources/ground_zero/GroundZero/HITs/Suspension.lean) | [оригинал](https://github.com/rzrn/ground_zero/blob/2cbca29485c2e6f420c120365e00fe3b70db3acf/GroundZero/HITs/Suspension.lean) | T8 |
+| [Pushout.lean](sources/ground_zero/GroundZero/HITs/Pushout.lean) | [оригинал](https://github.com/rzrn/ground_zero/blob/2cbca29485c2e6f420c120365e00fe3b70db3acf/GroundZero/HITs/Pushout.lean) | T11 |
+| [Colimit.lean](sources/ground_zero/GroundZero/HITs/Colimit.lean) | [оригинал](https://github.com/rzrn/ground_zero/blob/2cbca29485c2e6f420c120365e00fe3b70db3acf/GroundZero/HITs/Colimit.lean) | W3 |
+
+### Как использовать материалы
+
+Для сборки будущего доказательства подключайте Mathlib через Lake на указанной ревизии и импортируйте модули по исходным именам. Например, для C12 нужен `import Mathlib.Topology.Homotopy.Equiv`. Копии в этой папке не содержат полного дерева зависимостей.
+
+Ground Zero использует другую версию Lean и конструкции HoTT. Для T8, T11 и W3 нужно перенести идеи в категорию заострённых топологических пространств и проверить универсальные свойства. Для C11 отдельно проверьте условия теоремы Уайтхеда.
