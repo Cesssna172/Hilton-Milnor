@@ -2,9 +2,11 @@
 
 План формализации на **Lean 4 / Mathlib** · 6 разделов · 57 этапов
 
-[Открыть схему в полном размере](https://raw.githubusercontent.com/Cesssna172/Hilton-Milnor/main/proof-tree.svg) · [Указатель этапов](#index) · [Исходники](#sources)
+[Открыть схему в полном размере](https://raw.githubusercontent.com/Cesssna172/Hilton-Milnor/main/proof-status.svg) · [Указатель этапов](#index) · [Исходники](#sources)
 
-![Дерево доказательства теоремы Хилтона — Милнора](proof-tree.svg)
+🟢 **✓ C11** — формализована теорема Уайтхеда для CW-комплексов · 🟠 **◐ 14 этапов** — есть вспомогательный код · **42 тёмных узла** — нет подтверждения в подборке.
+
+![Дерево доказательства теоремы Хилтона — Милнора](proof-status.svg)
 
 <details>
 <summary>Схема Mermaid</summary>
@@ -83,6 +85,10 @@ flowchart TB
     C9 --> C10["Слабая гомотопическая эквивалентность"]
     C10 --> C11["Теорема Уайтхеда"]
     C11 --> C12["Гомотопическая эквивалентность"]
+    classDef partial fill:#744507,stroke:#ffbf47,color:#fff
+    classDef formal fill:#116636,stroke:#56ed97,color:#fff
+    class H1,H2,H3,T1,T3,T4,T8,T9,T10,T11,W1,W3,C1,C12 partial
+    class C11 formal
 ```
 
 </details>
@@ -93,7 +99,7 @@ flowchart TB
 
 [H](#section-H) · [T](#section-T) · [S](#section-S) · [L](#section-L) · [W](#section-W) · [C](#section-C)
 
-Прочерк означает, что в подборке нет отдельного материала для этапа. Цвет обозначает раздел. Стрелки показывают связи по плану формализации. Статус проверки в Lean по этой схеме не присваивается.
+Прочерк означает, что в подборке нет отдельного материала для этапа. Цвет заголовков обозначает раздел, заливка этапов — наличие формализации или материалов. Стрелки показывают связи по плану формализации.
 
 <a name="section-H"></a>
 
@@ -191,12 +197,14 @@ flowchart TB
 | <a name="step-C8"></a>C8 | Связность стремится к бесконечности | [C7](#step-C7) | — |
 | <a name="step-C9"></a>C9 | Связность отображения на colimit | [C8](#step-C8), [W6](#step-W6) | — |
 | <a name="step-C10"></a>C10 | Слабая гомотопическая эквивалентность | [C9](#step-C9) | — |
-| <a name="step-C11"></a>C11 | Теорема Уайтхеда | [C10](#step-C10) | [WhiteheadProject](https://github.com/Cesssna172/WhiteheadProject/blob/main/Whitehead/Theorem.lean) — ранее найденный кандидат для CW-комплексов. Проверить гипотезы. |
+| <a name="step-C11"></a>C11 | Теорема Уайтхеда | [C10](#step-C10) | [WhiteheadProject](https://github.com/Cesssna172/WhiteheadProject/blob/6956018e2555c348a7c31dc257458c8c7da555e5/Whitehead/Theorem.lean) — формализовано для CW-комплексов. [Свидетельства проверки](#sources). |
 | <a name="step-C12"></a>C12 | Гомотопическая эквивалентность | [C11](#step-C11) | [Equiv.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Equiv.lean) — HomotopyEquiv задаёт тип результата. Эквивалентность конкретного отображения предстоит доказать. |
 
 <a name="sources"></a>
 
 ## Исходники
+
+**C11 · Теорема Уайтхеда для CW-комплексов.** В WhiteheadProject опубликованы [формулировка](https://github.com/Cesssna172/WhiteheadProject/blob/6956018e2555c348a7c31dc257458c8c7da555e5/verification/statement.txt), [журнал успешной сборки](https://github.com/Cesssna172/WhiteheadProject/blob/6956018e2555c348a7c31dc257458c8c7da555e5/verification/build.txt) и [аудит аксиом](https://github.com/Cesssna172/WhiteheadProject/blob/6956018e2555c348a7c31dc257458c8c7da555e5/verification/axioms.txt). Для `Whitehead.whitehead` указаны только `propext`, `Classical.choice`, `Quot.sound`. Зелёная отметка относится к этой внешней теореме. Для перехода к C12 ещё нужно обосновать её гипотезы в нашей задаче.
 
 В [sources](sources) сохранены восемь файлов Lean без изменений. Ссылки в таблицах ведут к локальным копиям, а ссылки на оригиналы закреплены за конкретными коммитами.
 
