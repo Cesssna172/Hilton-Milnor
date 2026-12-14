@@ -2,9 +2,9 @@
 
 План формализации на **Lean 4 / Mathlib** · 6 разделов · 57 этапов
 
-[Открыть схему в полном размере](https://raw.githubusercontent.com/Cesssna172/Hilton-Milnor/main/tree.svg) · [Указатель этапов](#index) · [Исходники](#sources)
+[Открыть схему в полном размере](https://raw.githubusercontent.com/Cesssna172/Hilton-Milnor/main/proof-tree.svg) · [Указатель этапов](#index) · [Исходники](#sources)
 
-![Дерево доказательства теоремы Хилтона — Милнора](tree.svg)
+![Дерево доказательства теоремы Хилтона — Милнора](proof-tree.svg)
 
 <details>
 <summary>Схема Mermaid</summary>
