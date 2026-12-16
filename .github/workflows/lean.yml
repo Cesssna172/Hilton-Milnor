@@ -15,11 +15,11 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           MATHLIB_NO_CACHE_ON_UPDATE=1 "$HOME/.elan/bin/lake" update
-      - run: lake exe cache get Mathlib.Logic.Equiv.Basic Mathlib.AlgebraicTopology.ModelCategory.Homotopy
+      - run: lake exe cache get Mathlib.Logic.Equiv.Basic Mathlib.AlgebraicTopology.ModelCategory.Homotopy Mathlib.Analysis.Normed.Module.Ball.Homeomorph Mathlib.Analysis.Normed.Module.Basic Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.CategoryTheory.LiftingProperties.Basic Mathlib.CategoryTheory.SmallObject.TransfiniteCompositionLifting Mathlib.Logic.Equiv.Fin.Basic Mathlib.Tactic.Linarith Mathlib.Topology.Category.TopCat.Sphere Mathlib.Topology.Compactification.OnePoint.Basic Mathlib.Topology.Compactification.OnePoint.Sphere Mathlib.Topology.CompactOpen Mathlib.Topology.ContinuousOn Mathlib.Topology.CWComplex.Abstract.Basic Mathlib.Topology.Homotopy.Basic Mathlib.Topology.Homotopy.Equiv Mathlib.Topology.Homotopy.HomotopyGroup Mathlib.Topology.Maps.Basic Mathlib.Topology.UnitInterval
       - run: lake build HiltonMilnor
       - name: Audit axioms
         run: |
           set -eo pipefail
           lake env lean Audit.lean | tee audit.txt
-          test "$(grep -c 'depends on axioms\|does not depend on any axioms' audit.txt)" -eq 6
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' audit.txt)" -eq 13
           ! grep -q sorryAx audit.txt
