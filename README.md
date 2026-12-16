@@ -2,11 +2,11 @@
 
 План формализации на **Lean 4 / Mathlib** · 6 разделов · 57 этапов
 
-[Открыть схему в полном размере](https://raw.githubusercontent.com/Cesssna172/Hilton-Milnor/main/proof-status.svg) · [Указатель этапов](#index) · [Исходники](#sources)
+[Открыть схему в полном размере](https://raw.githubusercontent.com/Cesssna172/Hilton-Milnor/main/proof-limit.svg) · [Указатель этапов](#index) · [Исходники](#sources)
 
-🟢 **✓ C11** — формализована теорема Уайтхеда для CW-комплексов · 🟠 **◐ 14 этапов** — есть вспомогательный код · **42 тёмных узла** — нет подтверждения в подборке.
+🟢 **✓ C11** — формализована теорема Уайтхеда для CW-комплексов · 🔵 **C9, C10, C12** — абстрактные результаты Lean · 🟠 **◐ 13 этапов** — есть вспомогательный код · **40 тёмных узлов** — нет подтверждения в подборке.
 
-![Дерево доказательства теоремы Хилтона — Милнора](proof-status.svg)
+![Дерево доказательства теоремы Хилтона — Милнора](proof-limit.svg)
 
 <details>
 <summary>Схема Mermaid</summary>
@@ -87,7 +87,9 @@ flowchart TB
     C11 --> C12["Гомотопическая эквивалентность"]
     classDef partial fill:#744507,stroke:#ffbf47,color:#fff
     classDef formal fill:#116636,stroke:#56ed97,color:#fff
-    class H1,H2,H3,T1,T3,T4,T8,T9,T10,T11,W1,W3,C1,C12 partial
+    class H1,H2,H3,T1,T3,T4,T8,T9,T10,T11,W1,W3,C1 partial
+    classDef abstractResult fill:#154875,stroke:#79c0ff,color:#fff
+    class C9,C10,C12 abstractResult
     class C11 formal
 ```
 
@@ -195,14 +197,30 @@ flowchart TB
 | <a name="step-C6"></a>C6 | Неограниченный рост весов | [H9](#step-H9) | — |
 | <a name="step-C7"></a>C7 | Оценки связности конечных стадий | [C5](#step-C5), [C6](#step-C6) | — |
 | <a name="step-C8"></a>C8 | Связность стремится к бесконечности | [C7](#step-C7) | — |
-| <a name="step-C9"></a>C9 | Связность отображения на colimit | [C8](#step-C8), [W6](#step-W6) | — |
-| <a name="step-C10"></a>C10 | Слабая гомотопическая эквивалентность | [C9](#step-C9) | — |
+| <a name="step-C9"></a>C9 | Связность отображения на colimit | [C8](#step-C8), [W6](#step-W6) | [ConnectivityLimit](HiltonMilnor/ConnectivityLimit.lean) — переход к колимиту при условии устойчивости биективности. Для конкретной системы это условие ещё требуется доказать. |
+| <a name="step-C10"></a>C10 | Слабая гомотопическая эквивалентность | [C9](#step-C9) | [WeakHomotopy](HiltonMilnor/WeakHomotopy.lean) — слабая эквивалентность профилей по определению равносильна биективности в каждой степени. Нужна связь с компонентами и группами пространств. |
 | <a name="step-C11"></a>C11 | Теорема Уайтхеда | [C10](#step-C10) | [WhiteheadProject](https://github.com/Cesssna172/WhiteheadProject/blob/6956018e2555c348a7c31dc257458c8c7da555e5/Whitehead/Theorem.lean) — формализовано для CW-комплексов. [Свидетельства проверки](#sources). |
-| <a name="step-C12"></a>C12 | Гомотопическая эквивалентность | [C11](#step-C11) | [Equiv.lean](sources/mathlib4/Mathlib/Topology/Homotopy/Equiv.lean) — HomotopyEquiv задаёт тип результата. Эквивалентность конкретного отображения предстоит доказать. |
+| <a name="step-C12"></a>C12 | Гомотопическая эквивалентность | [C11](#step-C11) | [Whitehead](HiltonMilnor/Whitehead.lean) — обратные функции на профилях. [ModelCategoryWhitehead](HiltonMilnor/ModelCategoryWhitehead.lean) — левые и правые гомотопии для бифибрантных объектов. Для конкретного отображения [эквивалентность](sources/mathlib4/Mathlib/Topology/Homotopy/Equiv.lean) пока не установлена. |
 
 <a name="sources"></a>
 
 ## Исходники
+
+### C9, C10 и C12 в Lean
+
+[limit_profile_equivalence](HiltonMilnor.lean) связывает три этапа. Если оценки связности растут неограниченно и биективность на хвосте системы переносится на колимит, то отображение колимита задаёт эквивалентность в каждой степени. Условие переноса задано полем `colimit_bijective_of_eventual`.
+
+Обратные функции на инвариантах сами по себе не дают непрерывного обратного отображения. Для применения теоремы Уайтхеда нужно построить топологическое отображение, отождествить его инварианты и проверить гипотезы выбранной версии теоремы.
+
+[Сборка и аудит шести деклараций прошли успешно](https://github.com/Cesssna172/Hilton-Milnor/actions/runs/49863660718) · [Проверяемые декларации](Audit.lean)
+
+```sh
+lake update
+lake build HiltonMilnor
+lake env lean Audit.lean
+```
+
+### Внешние материалы
 
 **C11 · Теорема Уайтхеда для CW-комплексов.** В WhiteheadProject опубликованы [формулировка](https://github.com/Cesssna172/WhiteheadProject/blob/6956018e2555c348a7c31dc257458c8c7da555e5/verification/statement.txt), [журнал успешной сборки](https://github.com/Cesssna172/WhiteheadProject/blob/6956018e2555c348a7c31dc257458c8c7da555e5/verification/build.txt) и [аудит аксиом](https://github.com/Cesssna172/WhiteheadProject/blob/6956018e2555c348a7c31dc257458c8c7da555e5/verification/axioms.txt). Для `Whitehead.whitehead` указаны только `propext`, `Classical.choice`, `Quot.sound`. Зелёная отметка относится к этой внешней теореме. Для перехода к C12 ещё нужно обосновать её гипотезы в нашей задаче.
 
