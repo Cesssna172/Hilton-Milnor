@@ -1,0 +1,8 @@
+import HiltonMilnor
+open HiltonMilnor
+#print axioms colimit_map_bijective_of_connectivity_tends_to_infinity
+#print axioms weakHomotopyEquiv_of_all_degrees_bijective
+#print axioms homotopyEquiv_of_weakHomotopyEquiv
+#print axioms limit_profile_equivalence
+#print axioms whitehead_of_bifibrant_weakEquivalence
+#print axioms whitehead_of_bifibrant_weakEquivalence_left
